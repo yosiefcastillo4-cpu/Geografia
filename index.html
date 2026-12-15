@@ -633,7 +633,7 @@ let lastS=scrollY;
 function frame(now){requestAnimationFrame(frame);const t=now/1000,dt=Math.min(.05,t-T0);T0=t;if(!bgVisible()&&!(tele.a>0))return;const b=curB();if(b!=cam.b){cam.b=b;load(b)}bg.pace(dt);
  const dy=scrollY-lastS;lastS=scrollY;cam.tx+=Math.abs(dy)*.9;if(!CALM)cam.tx+=dt*(cam.auto||62);const px=cam.x;cam.x+=(cam.tx-cam.x)*Math.min(1,dt*4);const v=cam.x-px;cam.mv+=((Math.min(1,v/dt/70||0))-cam.mv)*Math.min(1,dt*6);cam.ph+=v;
  const ax=bg.w<620?bg.w*.62:bg.w*.68,s={b:cam.b,x:cam.x,t,fy:bg.w<620?1070:970,open:cam.b=='metro'?.55:0};back(bg,s);const f=x=>hill(x);
- if(cam.b=='darien'){const u=(t*.035)%1;flyer(bg.unit(),bg.w*(1.15-u*1.4),210+Math.sin(t*.5)*50,1.25,t,'harpia')}
+ if(cam.b=='darien'&&!window.sinAve){const u=(t*.035)%1;flyer(bg.unit(),bg.w*(1.15-u*1.4),210+Math.sin(t*.5)*50,1.25,t,'harpia')}
  ground(bg,s,f);walker(bg.g,ax,f,cam.x+ax,cam.ph,cam.mv,t,1,cam.b=='noche'?1:0);verge(bg,s,f);if(cam.b!='noche')flyer(bg.g,ax-150+Math.sin(t*.7)*120,520+Math.sin(t*1.6)*50,.7,t,'morpho');front(bg,s)}
 // ---------- mapa de vuelo ----------
 const PT={ciudad:[368,88.1],cruces:[360.6,83],metro:[365.1,86.6],darien:[565.3,214.1],real:[547.6,174.4],yaviza:[551,171.5],rancho:[547,185.4]};
